@@ -6,6 +6,8 @@ In Desktop Mode extract the branch ZIP, open the `deck` folder in Dolphin, then 
 
 **USB cable** uses the existing executable at `~/Downloads/etphonehome` or on PATH. Otherwise choose your trusted executable in the file picker. Start USB sharing on the phone first and close any existing CLI or original GUI session. Enter the Deck sudo password when prompted. The window shows client output. **Disconnect** interrupts the foreground session. The launcher does not add any retry flag or modify your sudo configuration.
 
+**USB cable (ADB)** skips Android Open Accessory negotiation. Use it if the phone is detected but does not return in accessory mode. Replug the cable after enabling USB debugging on the phone, approve this Steam Deck, and start USB sharing on the phone. An accessory timeout also offers one manual retry using ADB. For older CLI versions, check that `etphonehome usb --help` lists `--usb-link`.
+
 **Phone Wi-Fi hotspot** opens NetworkManager’s network picker (or directs you to the system Wi-Fi menu). Select the phone's network and enter its hotspot password.
 
 ## Android and Windows

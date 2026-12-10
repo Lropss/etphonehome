@@ -39,12 +39,15 @@ def join_wifi():
     subprocess.run(["konsole", "--nofork", "-e", "nmtui-connect"], check=False)
 
 
-def usb_session(client):
+def usb_session(client, adb=False):
+    args = [client, "usb"]
+    if adb:
+        args.extend(["--usb-link", "adb"])
     env = dict(os.environ, SUDO_ASKPASS=str(HERE / "askpass"), RUST_LOG="info")
     child, terminal = pty.fork()
     if child == 0:
         try:
-            os.execvpe("sudo", ["sudo", "-A", "--", client, "usb"], env)
+            os.execvpe("sudo", ["sudo", "-A", "--", *args], env)
         except OSError as error:
             print(error, file=sys.stderr, flush=True)
             os._exit(127)
@@ -96,6 +99,13 @@ def usb_session(client):
     if status and not stopped:
         if pending:
             history.append(pending.decode(errors="replace").strip())
+        if not adb and any("did not come back as a USB accessory" in line for line in history):
+            if dialog("--question", "--width", "560", "--ok-label", "Try ADB once",
+                      "--cancel-label", "Show log", "--text",
+                      "The phone did not return in accessory mode. Unplug the cable, enable USB debugging "
+                      "in the phone’s Developer options, then reconnect. Unlock the phone and approve "
+                      "USB debugging for this Deck if prompted. Start USB sharing in the phone app.").returncode == 0:
+                return usb_session(client, adb=True)
         dialog("--error", "--no-markup", "--width", "600", "--text",
                "USB client exited (%s).\n\n%s" % (status, "\n".join(history) or "No output."))
 
@@ -111,7 +121,7 @@ def main():
     while True:
         choice = dialog("--list", "--height", "320", "--width", "520", "--column", "Connection",
                         "--text", "How do you want to connect to your phone?",
-                        "USB cable", "Phone Wi-Fi hotspot")
+                        "USB cable", "USB cable (ADB)", "Phone Wi-Fi hotspot")
         if choice.returncode:
             break
         if choice.stdout.strip() == "Phone Wi-Fi hotspot":
@@ -119,7 +129,7 @@ def main():
         else:
             client = find_client()
             if client:
-                usb_session(client)
+                usb_session(client, adb=choice.stdout.strip() == "USB cable (ADB)")
 
 
 if __name__ == "__main__":

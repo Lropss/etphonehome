@@ -2,8 +2,8 @@
 <resources>
     <!-- Play / app name (owner decision 2026-10-18); ETPH = ET Phone Home. The launcher icon
          uses the short label, which fits under an icon. -->
-    <string name="app_name">Errant Solutions ETPH</string>
-    <string name="launcher_label">ETPH</string>
+    <string name="app_name">Deck Link</string>
+    <string name="launcher_label">Deck Link</string>
     <string name="subtitle">Share this phone\'s internet with your computer. No root, and the phone keeps its own internet.</string>
     <string name="notification_channel_name">Tethering Service</string>
     <string name="notification_channel_description">Shows tethering connection status</string>

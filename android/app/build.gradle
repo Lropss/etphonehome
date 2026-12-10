@@ -32,7 +32,7 @@ android {
         // Builds before 0.7.0 were com.etphonehome, so the new id installs NEXT TO an
         // old sideloaded copy (it cannot replace it); MainActivity points such users
         // at the old app (LegacyApp) so it isn't silently left behind.
-        applicationId "solutions.errant.etph"
+        applicationId (project.hasProperty('deckBuild') ? 'io.github.lropss.decklink' : 'solutions.errant.etph')
         minSdk 26
         // Google Play requires targetSdk 36 (Android 16) for new apps. Behaviour changes that
         // apply at 35/36 and how the app handles them: edge-to-edge is enforced, so MainActivity

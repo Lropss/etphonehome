@@ -1,0 +1,34 @@
+name: Build Deck Link
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/steam-deck-hotspot]
+    paths: ['deck/**', 'android/**', '.github/workflows/deck-link.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Deck USB controller
+        run: |
+          bash -n deck/install.sh
+          sh -n deck/askpass
+          timeout 25s python3 deck/test_session.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install target Android platform
+        run: sdkmanager "platforms;android-37"
+      - name: Build phone app and run unit tests
+        working-directory: android
+        run: bash gradlew -PdeckBuild :app:assembleDebug :app:testDebugUnitTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Deck-Link-Android
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

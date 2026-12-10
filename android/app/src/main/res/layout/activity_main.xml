@@ -90,6 +90,18 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <Button
+            android:id="@+id/startPhoneHotspot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/start_phone_hotspot" />
+
+        <Button
+            android:id="@+id/managePhoneHotspot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/manage_phone_hotspot" />
+
         <RadioGroup
             android:id="@+id/connectionModeGroup"
             android:layout_width="wrap_content"

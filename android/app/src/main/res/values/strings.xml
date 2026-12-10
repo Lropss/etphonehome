@@ -69,4 +69,8 @@
     <string name="oss_licenses_title">Open-source licenses</string>
     <string name="oss_licenses_intro">ETPH is built on these open-source components. Tap one for its license text.</string>
     <string name="oss_licenses_website">Website</string>
+    <string name="start_phone_hotspot">Start phone Wi-Fi hotspot</string>
+    <string name="manage_phone_hotspot">Hotspot password and switch</string>
+    <string name="phone_hotspot_started">Hotspot started. Join the phone’s Wi-Fi from your Deck or PC.</string>
+    <string name="phone_hotspot_manual">Open your phone’s Mobile Hotspot settings to turn sharing on or off.</string>
 </resources>

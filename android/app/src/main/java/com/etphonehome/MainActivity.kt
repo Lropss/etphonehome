@@ -116,6 +116,12 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+        findViewById<Button>(R.id.startPhoneHotspot).setOnClickListener {
+            PhoneHotspot.start(this, it)
+        }
+        findViewById<Button>(R.id.managePhoneHotspot).setOnClickListener {
+            PhoneHotspot.settings(this)
+        }
         statusText = findViewById(R.id.statusText)
         usbHintText = findViewById(R.id.usbHintText)
         startButton = findViewById(R.id.startButton)

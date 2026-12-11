@@ -40,8 +40,8 @@ android {
         // on by default (the app has no custom back handling, AppCompat routes back itself);
         // TetherService is a specialUse foreground service, which has no Android 15 time limit.
         targetSdk 36
-        versionCode 18
-        versionName "0.9.6"
+        versionCode (project.hasProperty('deckBuild') ? 19 : 18)
+        versionName (project.hasProperty('deckBuild') ? "0.1.0-beta.2" : "0.9.6")
 
         // ETPH Pro (one-time in-app product, owner decision 2026-10-20).
         buildConfigField "String", "PRO_PRODUCT_ID", '"pro"'
@@ -66,6 +66,11 @@ android {
         manifestPlaceholders = [billingTestHooks: billingTestHooks.toString()]
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    if (project.hasProperty('deckBuild')) {
+        sourceSets.debug.manifest.srcFile 'src/deck/AndroidManifest.xml'
+        sourceSets.release.manifest.srcFile 'src/deck/AndroidManifest.xml'
     }
 
     buildTypes {

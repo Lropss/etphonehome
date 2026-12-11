@@ -10,6 +10,10 @@ import select
 import shutil
 import subprocess
 import sys
+import time
+import zipfile
+
+import updater
 
 TITLE = "Deck Link"
 HERE = Path(__file__).resolve().parent
@@ -94,6 +98,7 @@ def usb_session(client, adb=False):
         if window is not None:
             window.terminate()
             window.wait()
+            window.stdin.close()
         if status is None:
             os.waitpid(child, 0)
     if status and not stopped:
@@ -118,13 +123,33 @@ def main():
     except BlockingIOError:
         dialog("--info", "--text", "Deck Link is already open.")
         return
+    stamp = updater.ROOT / ".last-update-check"
+
+    def check_updates(manual=False):
+        try:
+            if not manual and stamp.exists() and time.time() - stamp.stat().st_mtime < 21600:
+                return
+            stamp.parent.mkdir(parents=True, exist_ok=True)
+            stamp.touch()
+            if updater.update():
+                program = str(updater.ROOT / "current/deck-link.py")
+                os.execv(program, [program])
+            if manual:
+                dialog("--info", "--text", "Deck Link " + updater.VERSION + " is up to date.")
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
+            if manual:
+                dialog("--error", "--no-markup", "--text", str(error))
+
+    check_updates()
     while True:
         choice = dialog("--list", "--height", "320", "--width", "520", "--column", "Connection",
                         "--text", "How do you want to connect to your phone?",
-                        "USB cable", "USB cable (ADB)", "Phone Wi-Fi hotspot")
+                        "USB cable", "USB cable (ADB)", "Phone Wi-Fi hotspot", "Check for updates")
         if choice.returncode:
             break
-        if choice.stdout.strip() == "Phone Wi-Fi hotspot":
+        if choice.stdout.strip() == "Check for updates":
+            check_updates(manual=True)
+        elif choice.stdout.strip() == "Phone Wi-Fi hotspot":
             join_wifi()
         else:
             client = find_client()

@@ -102,6 +102,13 @@
             android:layout_height="wrap_content"
             android:text="@string/manage_phone_hotspot" />
 
+        <Button
+            android:id="@+id/checkForDeckUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/check_deck_update"
+            android:visibility="gone" />
+
         <RadioGroup
             android:id="@+id/connectionModeGroup"
             android:layout_width="wrap_content"

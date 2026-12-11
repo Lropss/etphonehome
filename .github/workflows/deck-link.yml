@@ -16,11 +16,11 @@ jobs:
         run: |
           bash -n deck/install.sh
           sh -n deck/askpass
-          timeout 25s python3 deck/test_session.py
+          timeout 25s python3 -m unittest discover -s deck -p 'test_*.py'
       - name: Package Steam Deck launcher
         run: |
           mkdir -p bundle
-          cp deck/{askpass,deck-link.py,install.sh,README.md} LICENSE bundle/
+          cp deck/{askpass,deck-link.py,install.sh,README.md,updater.py,VERSION} LICENSE bundle/
       - uses: actions/upload-artifact@v4
         with:
           name: Deck-Link-SteamOS

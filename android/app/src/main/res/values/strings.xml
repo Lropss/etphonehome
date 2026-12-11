@@ -73,4 +73,10 @@
     <string name="manage_phone_hotspot">Hotspot password and switch</string>
     <string name="phone_hotspot_started">Hotspot started. Join the phone’s Wi-Fi from your Deck or PC.</string>
     <string name="phone_hotspot_manual">Open your phone’s Mobile Hotspot settings to turn sharing on or off.</string>
+    <string name="check_deck_update">Check for updates</string>
+    <string name="deck_update_available">Deck Link %1$s is available.</string>
+    <string name="deck_update_install">Download and install</string>
+    <string name="deck_update_current">Deck Link is up to date.</string>
+    <string name="deck_update_failed">Could not check for a Deck Link update.</string>
+    <string name="deck_update_download_failed">Could not verify or install this Deck Link update.</string>
 </resources>

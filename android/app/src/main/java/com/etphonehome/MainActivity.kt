@@ -122,6 +122,13 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.managePhoneHotspot).setOnClickListener {
             PhoneHotspot.settings(this)
         }
+        if (packageName == "io.github.lropss.decklink") {
+            val updateButton = findViewById<Button>(R.id.checkForDeckUpdate)
+            updateButton.visibility = View.VISIBLE
+            val updates = DeckUpdates(this, updateButton)
+            updateButton.setOnClickListener { updates.check(manual = true) }
+            updates.check(manual = false)
+        }
         statusText = findViewById(R.id.statusText)
         usbHintText = findViewById(R.id.usbHintText)
         startButton = findViewById(R.id.startButton)
